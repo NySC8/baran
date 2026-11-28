@@ -31,14 +31,14 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private class Tab(val label: String, val icon: ImageVector)
+private class NavTab(val label: String, val icon: ImageVector)
 
 private val tabs = listOf(
-    Tab("خانه", Icons.Filled.Home),
-    Tab("حساب‌ها", Icons.AutoMirrored.Filled.List),
-    Tab("کارت‌ها", Icons.Filled.AccountBox),
-    Tab("تسهیلات", Icons.Filled.DateRange),
-    Tab("تنظیمات", Icons.Filled.Settings),
+    NavTab("خانه", Icons.Filled.Home),
+    NavTab("حساب‌ها", Icons.AutoMirrored.Filled.List),
+    NavTab("کارت‌ها", Icons.Filled.AccountBox),
+    NavTab("تسهیلات", Icons.Filled.DateRange),
+    NavTab("تنظیمات", Icons.Filled.Settings),
 )
 
 @Composable
