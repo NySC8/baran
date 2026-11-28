@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Downloads Vazirmatn (the app's fixed font) into res/font if not already committed.
+# Ensures the Vazirmatn fonts (the app's fixed font) exist in res/font.
+# Removes any stray non-font file (Android fails the build on names like "_" or ".gitkeep").
 set -euo pipefail
-D="$(dirname "$0")/../app/src/main/res/font"; mkdir -p "$D"
+D="$(cd "$(dirname "$0")/.." && pwd)/app/src/main/res/font"; mkdir -p "$D"
+find "$D" -type f ! -name 'vazirmatn_*.ttf' -print -delete
 for w in Regular Medium Bold; do
   f="$D/vazirmatn_${w,,}.ttf"
-  [ -s "$f" ] || curl -fsSL "https://raw.githubusercontent.com/rastikerdar/vazirmatn/v33.003/fonts/ttf/Vazirmatn-$w.ttf" -o "$f"
+  if [ ! -s "$f" ] || [ "$(stat -c%s "$f")" -lt 50000 ]; then
+    curl -fsSL "https://raw.githubusercontent.com/rastikerdar/vazirmatn/v33.003/fonts/ttf/Vazirmatn-$w.ttf" -o "$f"
+  fi
+  [ "$(stat -c%s "$f")" -gt 50000 ] || { echo "Bad font: $f"; exit 1; }
 done
 ls -l "$D"
